@@ -1,5 +1,20 @@
 pipeline {
-    agent any
+    agent {
+        kubernetes {
+        yaml '''
+    apiVersion: v1
+    kind: Pod
+    spec:
+    containers:
+        - name: rust
+        image: rust:slim
+        command:
+            - sleep
+        args:
+            - 99d
+    '''
+        }
+    }
 
     options {
         buildDiscarder(logRotator(numToKeepStr: '20'))

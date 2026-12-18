@@ -20,16 +20,16 @@ fn main() {
 
     //need to handle aysnc response and print it to pipe.
     let rt = tokio::runtime::Builder::new_current_thread()
-    .enable_all()
-    .build()
-    .unwrap();
+        .enable_all()
+        .build()
+        .unwrap();
 
     //grab input from reader.
     for result in reader.lines() {
         //parse reader line for valid input
         let line = match result {
-            Ok(l)=>l,
-            Err(_)=>continue,
+            Ok(l) => l,
+            Err(_) => continue,
         };
         //trim off excess
         let trimmed = line.trim();
@@ -40,20 +40,15 @@ fn main() {
         //attempt to parse the trimmed value into input tool request struct.
         match serde_json::from_str::<process_tools::ToolRequest>(trimmed) {
             //if valid, then block and call process tools.
-            Ok(valid_req)=>{
-                rt.block_on(async {
-
-                    match process_tools::process(valid_req).await {
-                        Ok(e)=>println!("{}",e),
-                        Err(err)=>eprintln!("Server failed to parse incoming data: {}", err)
-                    }
-            
-                })
-            },
-            Err(e)=>{eprintln!("Server failed to parse incoming data: {}", e);}
+            Ok(valid_req) => rt.block_on(async {
+                match process_tools::process(valid_req).await {
+                    Ok(e) => println!("{}", e),
+                    Err(err) => eprintln!("Server failed to parse incoming data: {}", err),
+                }
+            }),
+            Err(e) => {
+                eprintln!("Server failed to parse incoming data: {}", e);
+            }
         }
     }
-
 }
-
-

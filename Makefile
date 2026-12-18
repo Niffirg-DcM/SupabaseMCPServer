@@ -11,7 +11,7 @@ fmt-check:
 clippy:
 	$(CARGO) clippy --all-targets -- -D warnings
 
-lint: fmt-check clippy
+lint: clippy fmt-check
 
 test:
 	$(CARGO) test --all-targets
