@@ -2,17 +2,17 @@ pipeline {
     agent {
         kubernetes {
         yaml '''
-    apiVersion: v1
-    kind: Pod
-    spec:
-    containers:
-        - name: rust
-        image: rust:latest
-        command:
-            - sleep
-        args:
-            - 99d
-    '''
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+    - name: rust
+      image: rust:latest
+      command:
+        - sleep
+      args:
+        - 99d
+'''
         }
     }
 
