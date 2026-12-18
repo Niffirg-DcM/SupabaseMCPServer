@@ -7,7 +7,7 @@ pipeline {
     spec:
     containers:
         - name: rust
-        image: rust:slim
+        image: rust:latest
         command:
             - sleep
         args:
